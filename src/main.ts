@@ -1,5 +1,5 @@
 import './styles.css';
-import { cleanFileName, loadSettings, saveSettings } from './core/settings';
+import { cleanFileName, langFromQuery, loadSettings, saveSettings } from './core/settings';
 import { createStore } from './core/store';
 import type { ImageItem, Settings } from './core/types';
 import { insertAt, moveItem, removeItem, rotateItem, sortItems, type SortKey } from './features/arrange/arrange';
@@ -23,6 +23,14 @@ const storage = (() => {
 })();
 
 const store = createStore({ items: [], settings: loadSettings(storage), busy: false, progress: null, result: null });
+
+// A link such as "?lang=ar" (used by the Arabic page) sets the language once; then the address is tidied.
+const askedLang = langFromQuery(location.search);
+if (askedLang) {
+  store.set({ settings: { ...store.get().settings, lang: askedLang } });
+  saveSettings(storage, store.get().settings);
+  history.replaceState(null, '', location.pathname + location.hash);
+}
 
 /* ---------- undo and redo of the image list ---------- */
 const past: ImageItem[][] = [];

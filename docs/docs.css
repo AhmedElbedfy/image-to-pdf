@@ -37,6 +37,7 @@ pre code { background: none; padding: 0; color: inherit; }
 .open-app { background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; padding: 7px 14px; border-radius: 9px; }
 
 .docs-shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); max-width: 1200px; margin: 0 auto; padding: clamp(14px, 3vw, 32px); }
+.docs-shell.single { grid-template-columns: minmax(0, 1fr); max-width: 920px; }
 .docs-nav { position: sticky; top: 80px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
 .docs-nav a { color: var(--text); text-decoration: none; padding: 7px 12px; border-radius: 8px; border-inline-start: 3px solid transparent; }
 .docs-nav a:hover { background: var(--surface-2); }

@@ -2,6 +2,19 @@
 
 All notable changes are listed here, newest first. Versions follow [semantic versioning](https://semver.org/).
 
+## 2.1.0 (2026-12-22)
+
+Makes Sahifa easier to find in search engines and nicer to share.
+
+### Added
+- Arabic page at `/ar/` (تحويل الصور إلى PDF) that opens the app in Arabic. `?lang=ar` or `?lang=en` in a link sets the language.
+- A short description under the empty app: how to use it, what it is for, why it is private. It hides once you add images and in the installed app.
+- `sitemap.xml`, canonical links, language links, structured data, and a preview card for links shared in chats and social apps.
+- Optional Google and Bing ownership codes in `brand.json`.
+
+### Changed
+- Page titles and descriptions say what each page helps with.
+
 ## 2.0.1 (2026-12-22)
 
 ### Fixed

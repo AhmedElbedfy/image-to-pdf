@@ -58,6 +58,12 @@ export function cleanFileName(name: string): string {
   return cleaned || DEFAULT_SETTINGS.fileName;
 }
 
+/** Language asked for by a link such as "?lang=ar", or null. Only known languages are accepted. */
+export function langFromQuery(search: string): Lang | null {
+  const asked = new URLSearchParams(search).get('lang');
+  return asked === 'en' || asked === 'ar' ? asked : null;
+}
+
 export function loadSettings(storage: Pick<Storage, 'getItem'> | null): Settings {
   try {
     const raw = storage?.getItem(STORAGE_KEY);

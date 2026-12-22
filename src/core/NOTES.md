@@ -1,6 +1,6 @@
 # core
 
-Version stamp: 2.0.0 (2026-12-22)
+Version stamp: 2.1.0 (2026-12-22)
 
 Shared pieces every feature may use. Nothing here touches the page.
 
@@ -13,6 +13,8 @@ Shared pieces every feature may use. Nothing here touches the page.
 ## Interfaces
 - `loadSettings(storage)` / `saveSettings(storage, settings)`: storage key `settings.v1`. Only the fields in `PERSISTED` are saved; file name and title never are.
 - `public/boot.js` reads the same key to apply theme and language before first paint. Keep the two in step.
+
+- `langFromQuery(search)`: the language in a `?lang=ar` link, or null. `main.ts` saves it and removes it from the address; `boot.js` applies it before first paint.
 
 ## How to change
 - New setting: add it to `Settings`, `DEFAULT_SETTINGS`, `sanitizeSettings` (with a check), `PERSISTED` if it should be kept, the form in `index.html`, and a test in `settings.test.ts`.

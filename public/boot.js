@@ -7,7 +7,10 @@
     if (s.theme === 'light' || s.theme === 'dark') root.setAttribute('data-theme', s.theme);
     // The guide is English only, so it takes the theme but not the language.
     var langOff = document.currentScript && document.currentScript.getAttribute('data-lang') === 'off';
-    if (s.lang === 'ar' && !langOff) {
+    // "?lang=ar" in a link wins over the saved language (main.ts then saves it).
+    var asked = /[?&]lang=(ar|en)(?:&|$)/.exec(location.search);
+    var lang = asked ? asked[1] : s.lang;
+    if (lang === 'ar' && !langOff) {
       root.lang = 'ar';
       root.dir = 'rtl';
     }

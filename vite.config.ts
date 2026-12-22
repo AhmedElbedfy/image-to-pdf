@@ -3,6 +3,7 @@ import { defineConfig, type Plugin, type ResolvedConfig } from 'vite';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
+import { searchHead, sitemapXml } from './tools/search';
 
 const root = import.meta.dirname;
 const brand = JSON.parse(readFileSync(join(root, 'brand.json'), 'utf8')) as Record<string, string>;
@@ -14,6 +15,8 @@ const placeholders: Record<string, string> = {
   APP_NAME: brand.name,
   APP_TAGLINE: brand.tagline,
   APP_DESCRIPTION: brand.description,
+  SEARCH_TITLE: brand.searchTitle,
+  SEARCH_DESCRIPTION: brand.searchDescription,
   APP_VERSION: pkg.version,
   THEME_COLOR: brand.themeColor,
   REPO_URL: brand.repo,
@@ -52,6 +55,25 @@ function brandPages(): Plugin {
         if (ctx.path.includes('/docs/')) out = out.replace('<!--#docs-nav-->', docsNavHtml(ctx.path));
         return out;
       },
+    },
+  };
+}
+
+/** Files made for search engines and link previews. The app never needs them, so they stay out of the offline cache. */
+const ONLINE_ONLY = ['sitemap.xml', 'social-card.png'];
+
+/** Canonical links, share previews and structured data in every page, plus sitemap.xml. */
+function searchPages(): Plugin {
+  return {
+    name: 'search-pages',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler: (html, ctx) => html.replace('</head>', () => `${searchHead(html, ctx.path, brand, pkg.version)}\n</head>`),
+    },
+    generateBundle() {
+      const pages = ['index.html', 'ar/index.html', ...docsNav.map(({ file }) => `docs/${file}`)];
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(pages, brand.siteUrl) });
     },
   };
 }
@@ -118,7 +140,7 @@ function offlineApp(): Plugin {
         const publicDir = config.publicDir;
         const publicFiles = listFiles(publicDir).map((f) => relative(publicDir, f).split('\\').join('/'));
         const files = [...Object.keys(bundle), 'manifest.webmanifest', ...publicFiles]
-          .filter((f) => !f.endsWith('.map'))
+          .filter((f) => !f.endsWith('.map') && !ONLINE_ONLY.includes(f))
           .sort();
         const hash = createHash('sha256').update(files.join('\n')).update(pkg.version).digest('hex').slice(0, 12);
         const template = readFileSync(join(root, 'src/features/pwa/sw-template.js'), 'utf8');
@@ -184,6 +206,7 @@ function portableSingleFile(): Plugin {
         .replace(/(["'])\.\/icons\/icon\.svg\1/g, () => `"${icon}"`)
         // The guide is not in the file: link to the published copy.
         .replace(/href="\.\/docs\//g, () => `href="${brand.siteUrl}docs/`)
+        .replace(/href="\.\/ar\/"/g, () => `href="${brand.siteUrl}ar/"`)
         .replace('</body>', () => `<script type="module">${js}</script>\n</body>`);
       html.source = page;
       for (const name of Object.keys(bundle)) if (name !== 'index.html') delete bundle[name];
@@ -202,18 +225,18 @@ export default defineConfig(({ mode }) => mode === 'portable' ? portableConfig()
     __REPO_URL__: JSON.stringify(brand.repo),
     __PORTABLE__: 'false',
   },
-  plugins: [brandPages(), offlineApp()],
+  plugins: [brandPages(), searchPages(), offlineApp()],
   build: {
     target: 'es2022',
     sourcemap: false,
     modulePreload: { polyfill: false },
     rollupOptions: {
-      input: { main: resolve(root, 'index.html'), ...docsInputs },
+      input: { main: resolve(root, 'index.html'), 'ar/index.html': resolve(root, 'ar/index.html'), ...docsInputs },
     },
   },
   test: {
     environment: 'node',
-    include: ['src/**/*.test.ts', 'tests/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'tests/**/*.test.ts', 'tools/**/*.test.ts'],
   },
 });
 

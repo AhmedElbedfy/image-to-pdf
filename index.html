@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>%APP_NAME%: %APP_TAGLINE%</title>
-  <meta name="description" content="%APP_DESCRIPTION%">
+  <title>%SEARCH_TITLE% | %APP_NAME%</title>
+  <meta name="description" content="%SEARCH_DESCRIPTION%">
   <meta name="theme-color" content="%THEME_COLOR%">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="icon" href="./icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -44,7 +44,7 @@
       <div class="dropzone" id="dropzone">
         <div class="empty" id="empty">
           <svg viewBox="0 0 64 64" aria-hidden="true" class="empty-art"><rect x="14" y="8" width="36" height="48" rx="4"/><path d="M22 40l7-9 6 7 4-5 5 7z" class="fill"/><circle cx="38" cy="22" r="3.5" class="fill"/></svg>
-          <h1 id="images-title" data-i18n="empty.title">Your PDF starts here</h1>
+          <h1 id="images-title" data-i18n="empty.title">Turn your images into a PDF</h1>
           <p data-i18n="empty.body">Add photos or scans.</p>
           <label class="button primary big">
             <input type="file" id="file-input" multiple hidden>
@@ -154,6 +154,27 @@
     </aside>
   </main>
 
+  <section class="about" id="about" aria-labelledby="about-title">
+    <h2 id="about-title" data-i18n="about.title">Free image to PDF converter that keeps your photos private</h2>
+    <p data-i18n="about.lead">Sahifa joins JPG, PNG, WebP and other pictures into one PDF, right in your browser. No upload, no sign-up, no watermark.</p>
+    <div class="about-grid">
+      <div><h3 data-i18n="about.howTitle">How to turn images into a PDF</h3>
+        <ol>
+          <li data-i18n="about.step1">Choose your images, drop them on the page, or paste a screenshot.</li>
+          <li data-i18n="about.step2">Drag them into order, then pick the page size, margins and quality.</li>
+          <li data-i18n="about.step3">Press Make PDF, then download or share the file.</li>
+        </ol></div>
+      <div><h3 data-i18n="about.useTitle">What people use it for</h3>
+        <ul>
+          <li data-i18n="about.use1">Scanned documents, contracts and receipts in one file</li>
+          <li data-i18n="about.use2">Both sides of an ID card on one A4 page</li>
+          <li data-i18n="about.use3">Homework, notes and whiteboard photos</li>
+        </ul></div>
+      <div><h3 data-i18n="about.privateTitle">Why it is private</h3>
+        <p data-i18n="about.private">Your images are never sent to a server. It keeps working with the internet switched off, and the code is open source.</p></div>
+    </div>
+  </section>
+
   <footer class="footer">
     <span>%APP_NAME% %APP_VERSION%</span>
     <span>·</span>
@@ -162,6 +183,8 @@
     <a href="%REPO_URL%" rel="noopener noreferrer" target="_blank" data-i18n="footer.source">Source code</a>
     <span>·</span>
     <span>GPL-3.0</span>
+    <span>·</span>
+    <a href="./ar/" lang="ar" dir="rtl" hreflang="ar">تحويل الصور إلى PDF</a>
   </footer>
 
   <dialog id="result" class="dialog" aria-labelledby="result-title">

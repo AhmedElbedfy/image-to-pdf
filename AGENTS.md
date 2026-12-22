@@ -8,6 +8,7 @@ Sahifa turns images into a PDF entirely in the browser. It is a static web app: 
 index.html              App shell. %PLACEHOLDERS% are filled from brand.json at build time.
 brand.json              Name, tagline, colours, links. Renaming the app starts here.
 vite.config.ts          Build: brand placeholders, docs nav, web manifest, service worker; --mode portable makes the one-file build.
+ar/index.html           Arabic page for search engines; opens the app with ?lang=ar.
 public/                 Copied as is: icons, boot.js (theme/language before first paint), favicon.
 src/main.ts             Controller: state, undo/redo, events, wiring the features together.
 src/styles.css          App styles. Theme colours are CSS custom properties.
@@ -22,6 +23,7 @@ src/features/i18n/      English and Arabic strings.
 src/features/pwa/       Service worker template and registration.
 docs/                   The guide (GitHub Pages). nav.json lists the pages.
 tests/fixtures/         Small images used by tests.
+tools/search.ts         Canonical links, share preview, structured data and sitemap, added to every page at build.
 tools/check-notes.mjs   CI check: NOTES.md present, stamped, and updated with code.
 ```
 
@@ -47,9 +49,18 @@ Each folder under `src/features/` and `src/core` has a `NOTES.md`: read it befor
 - **Immutable state.** The store replaces state; list operations return new arrays. Undo and redo keep old arrays.
 - **Text.** All UI text goes through `t()` or `data-i18n` attributes, in both `en` and `ar`.
 - **No `innerHTML` with user data.** `ICONS` are the only markup strings, and they are static.
-- **No inline scripts or `style=` attributes**: the CSP blocks them. Set styles with `element.style.x`.
+- **No inline scripts or `style=` attributes**: the CSP blocks them. Set styles with `element.style.x`. The one exception is the JSON-LD data block from `tools/search.ts`: browsers never run it.
 - **Relative paths** (`./`) everywhere, so the app works under any folder.
 - **Docs**: example data uses made-up names and documentation IPs (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) if ever needed. No real company names or credentials.
+
+## Search engines
+
+- `searchTitle` and `searchDescription` in `brand.json` are the app page's title and description. Each guide page has its own in its `<head>`.
+- `tools/search.ts` adds canonical links (to `siteUrl`), Open Graph tags, `hreflang` between `/` and `/ar/`, and JSON-LD. It also writes `sitemap.xml`. The portable build has none of this.
+- A new page goes in `docs/nav.json` (it then joins the sitemap).
+- Paste the Google Search Console or Bing code into `googleSiteVerification` or `bingSiteVerification` in `brand.json`. The code is public by design, not a secret.
+- `robots.txt` is only read at the root of a domain, so one in this project would do nothing on GitHub Pages.
+- State only what is true. No invented ratings or reviews in the structured data.
 
 ## How to add a feature
 
