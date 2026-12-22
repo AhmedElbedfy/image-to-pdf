@@ -22,13 +22,19 @@ pre { background: #0f1716; color: #d9f2ec; padding: 14px 16px; border-radius: 10
 pre code { background: none; padding: 0; color: inherit; }
 
 .docs-top {
+  flex-wrap: wrap;
   display: flex; align-items: center; gap: 12px; padding: 12px clamp(14px, 3vw, 32px); position: sticky; top: 0; z-index: 5;
   background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-size: 1.05rem; }
 .brand img { border-radius: 8px; }
 .version { color: var(--muted); font-size: .85rem; border: 1px solid var(--line); border-radius: 20px; padding: 0 10px; }
-.open-app { margin-inline-start: auto; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; padding: 7px 14px; border-radius: 9px; }
+.theme-switch { margin-inline-start: auto; display: inline-flex; padding: 3px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); }
+.theme-switch button { width: 32px; height: 30px; border: 0; border-radius: 7px; background: transparent; cursor: pointer; color: var(--muted); display: grid; place-items: center; }
+.theme-switch button[aria-checked="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgb(0 0 0 / 15%); }
+.theme-switch svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme-switch svg .fill { fill: currentColor; stroke: none; }
+.open-app { background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600; padding: 7px 14px; border-radius: 9px; }
 
 .docs-shell { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); max-width: 1200px; margin: 0 auto; padding: clamp(14px, 3vw, 32px); }
 .docs-nav { position: sticky; top: 80px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
