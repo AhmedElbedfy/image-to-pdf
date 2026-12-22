@@ -1,6 +1,6 @@
 {
   "name": "sahifa",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Turn images into a PDF, fully in your browser and offline. Nothing is uploaded.",
   "private": true,
   "type": "module",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanFileName, DEFAULT_SETTINGS, loadSettings, sanitizeSettings, saveSettings } from './settings';
+import { cleanFileName, DEFAULT_SETTINGS, langFromQuery, loadSettings, sanitizeSettings, saveSettings } from './settings';
 
 describe('settings', () => {
   it('falls back to defaults for bad or hostile input', () => {
@@ -27,6 +27,12 @@ describe('settings', () => {
     expect(back.lang).toBe('ar');
     expect(back.title).toBe('');
     expect(back.fileName).toBe('images');
+  });
+  it('accepts only known languages from a link', () => {
+    expect(langFromQuery('?lang=ar')).toBe('ar');
+    expect(langFromQuery('?x=1&lang=en')).toBe('en');
+    expect(langFromQuery('?lang=<script>')).toBeNull();
+    expect(langFromQuery('')).toBeNull();
   });
   it('survives broken storage', () => {
     expect(loadSettings({ getItem: () => '{not json' })).toEqual(DEFAULT_SETTINGS);

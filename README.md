@@ -14,7 +14,7 @@ Turn photos, scans and screenshots into one tidy PDF. Works offline, and your im
 
 ![Sahifa with six images added, two per page, and a live preview of the pages](docs/img/app-light.png)
 
-**Version 2.0.1** · GPL-3.0 · No uploads, no account, no tracking
+**Version 2.1.0** · GPL-3.0 · No uploads, no account, no tracking
 
 ## Features
 
