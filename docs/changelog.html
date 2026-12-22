@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Changelog · %APP_NAME% guide</title>
+  <meta name="description" content="What changed in each Sahifa version.">
+  <meta name="theme-color" content="%THEME_COLOR%">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./docs.css">
+  <script src="../boot.js" data-lang="off"></script>
+</head>
+<body>
+<header class="docs-top">
+  <a class="brand" href="./"><img src="../icons/icon.svg" alt="" width="32" height="32"><span><strong>%APP_NAME%</strong> guide</span></a>
+  <span class="version">v%APP_VERSION%</span>
+  <a class="open-app" href="../">Open the app</a>
+</header>
+<div class="docs-shell">
+<!--#docs-nav-->
+<main class="docs-main">
+<h1>Changelog</h1>
+
+<h2 id="v2.0.0">2.0.0 <small>December 2026</small></h2>
+<p>A full rebuild, and a new name: <strong>%APP_NAME%</strong> (صحيفة, "page").</p>
+<ul>
+  <li>Runs in the browser and installs as an app on Windows, Android and iPhone. Works offline. Replaces the Electron desktop app.</li>
+  <li>More formats: WebP, GIF, BMP and AVIF besides JPG and PNG.</li>
+  <li>Drop anywhere, paste with Ctrl+V, and "Open with" for the installed app.</li>
+  <li>Reorder by drag or buttons, sort by name, date or size, rotate, and undo or redo every change. Reordering now moves an image instead of swapping two.</li>
+  <li>New page options: A3 and A5, the image's own size, orientation, 1, 2 or 4 images per page, margins, fit or fill.</li>
+  <li>Quality presets, black and white, page numbers, title and author.</li>
+  <li>Live preview of every page.</li>
+  <li>Phone photos are turned the right way up; GPS and camera data are removed.</li>
+  <li>English and Arabic, light and dark themes.</li>
+  <li>Share the PDF straight to other apps.</li>
+  <li>Security: strict Content Security Policy, no network calls, no Node access from the page (the old app allowed it).</li>
+  <li>Open source under GPL-3.0, with this guide, tests and CI.</li>
+</ul>
+
+<h2 id="v1.1.0">1.1.0 <small>January 2025</small></h2>
+<ul><li>Electron desktop app: JPG and PNG to PDF, A4, Letter and Legal, optional compression.</li></ul>
+
+</main>
+</div>
+<footer class="docs-foot">%APP_NAME% %APP_VERSION% · GPL-3.0 · <a href="%REPO_URL%">Source code</a> · <a href="%REPO_URL%/issues">Report a problem</a></footer>
+</body>
+</html>

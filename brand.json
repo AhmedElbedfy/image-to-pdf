@@ -1,0 +1,10 @@
+{
+  "name": "Sahifa",
+  "tagline": "Images to PDF, right on your device",
+  "description": "Turn photos and scans into one tidy PDF. Works offline, and your images never leave your device.",
+  "themeColor": "#0f766e",
+  "backgroundColor": "#f7f5f0",
+  "repo": "https://github.com/AhmedElbedfy/sahifa",
+  "author": "Ahmed Khaled",
+  "authorUrl": "https://eg.linkedin.com/in/ahmedelbedfy"
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>For developers · %APP_NAME% guide</title>
+  <meta name="description" content="How the Sahifa code is organised and how to contribute.">
+  <meta name="theme-color" content="%THEME_COLOR%">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./docs.css">
+  <script src="../boot.js" data-lang="off"></script>
+</head>
+<body>
+<header class="docs-top">
+  <a class="brand" href="./"><img src="../icons/icon.svg" alt="" width="32" height="32"><span><strong>%APP_NAME%</strong> guide</span></a>
+  <span class="version">v%APP_VERSION%</span>
+  <a class="open-app" href="../">Open the app</a>
+</header>
+<div class="docs-shell">
+<!--#docs-nav-->
+<main class="docs-main">
+<h1>For developers</h1>
+<p class="lead">%APP_NAME% is a small TypeScript app built with Vite. It has one runtime library, <code>pdf-lib</code>, and no framework.</p>
+
+<h2>Run it</h2>
+<pre><code>git clone %REPO_URL%.git
+cd sahifa
+npm ci
+npm run dev        # http://localhost:5173
+npm test           # unit tests
+npm run build      # production build in dist/</code></pre>
+<p>Node 22 or newer.</p>
+
+<h2>How the code is organised</h2>
+<figure class="diagram small">
+<svg viewBox="0 0 640 230" role="img" aria-labelledby="arch-title">
+  <title id="arch-title">main.ts wires the features together. Features depend on core, and on each other only through small exported functions.</title>
+  <g class="node accent"><rect x="250" y="12" width="140" height="44" rx="10"/><text x="320" y="39">src/main.ts</text></g>
+  <g class="node"><rect x="10" y="96" width="96" height="40" rx="9"/><text x="58" y="121">import</text></g>
+  <g class="node"><rect x="116" y="96" width="96" height="40" rx="9"/><text x="164" y="121">arrange</text></g>
+  <g class="node"><rect x="222" y="96" width="96" height="40" rx="9"/><text x="270" y="121">layout</text></g>
+  <g class="node"><rect x="328" y="96" width="96" height="40" rx="9"/><text x="376" y="121">imaging</text></g>
+  <g class="node"><rect x="434" y="96" width="96" height="40" rx="9"/><text x="482" y="121">pdf</text></g>
+  <g class="node"><rect x="540" y="96" width="96" height="40" rx="9"/><text x="588" y="121">ui · i18n · pwa</text></g>
+  <g class="node"><rect x="220" y="176" width="200" height="44" rx="10"/><text x="320" y="203">src/core (types, store, settings)</text></g>
+  <path d="M320 56v28M58 84h530M58 84v12M164 84v12M270 84v12M376 84v12M482 84v12M588 84v12" class="line"/>
+  <path d="M320 140v30" class="arrow"/>
+</svg>
+</figure>
+<table>
+  <thead><tr><th>Folder</th><th>What it holds</th></tr></thead>
+  <tbody>
+    <tr><td><code>src/core</code></td><td>Shared types, the tiny state store, and settings with their checks</td></tr>
+    <tr><td><code>src/features/import</code></td><td>Accepted types and limits, decoding files into image items</td></tr>
+    <tr><td><code>src/features/arrange</code></td><td>Move, sort, rotate and remove, as pure functions</td></tr>
+    <tr><td><code>src/features/layout</code></td><td>Page sizes, images per page, margins and fit. Shared by the preview and the PDF</td></tr>
+    <tr><td><code>src/features/imaging</code></td><td>EXIF orientation, metadata removal, quality presets and redrawing</td></tr>
+    <tr><td><code>src/features/pdf</code></td><td>Building the PDF with pdf-lib, and preparing each image for it</td></tr>
+    <tr><td><code>src/features/ui</code></td><td>Cards, page preview, toasts and theme</td></tr>
+    <tr><td><code>src/features/i18n</code></td><td>English and Arabic text</td></tr>
+    <tr><td><code>src/features/pwa</code></td><td>Offline service worker and its registration</td></tr>
+    <tr><td><code>docs</code></td><td>This guide. Pages share a nav from <code>docs/nav.json</code></td></tr>
+  </tbody>
+</table>
+<p>Each feature folder has a <code>NOTES.md</code> that says what it does, its files and interfaces, and its gotchas. CI fails a pull request that changes a folder's code without touching its <code>NOTES.md</code>. <code>AGENTS.md</code> at the root is the guide for AI assistants, and covers the same rules.</p>
+
+<h2>Names and branding</h2>
+<p>The app's name, tagline, colours and links live in <code>brand.json</code>. <code>%NAME%</code>-style placeholders in the HTML are filled in at build time, so renaming the app is a one-file change.</p>
+
+<h2>Releases</h2>
+<ol>
+  <li>Bump the version in <code>package.json</code> and add a <code>CHANGELOG.md</code> entry (and the same in <code>docs/changelog.html</code>).</li>
+  <li>Merge to <code>main</code>. The guide and app deploy to GitHub Pages.</li>
+  <li>Push a tag <code>vX.Y.Z</code>. The release workflow builds the zip and its SHA-256 file and attaches them to a GitHub release.</li>
+</ol>
+
+<h2>Contributing</h2>
+<p>Read <code>CONTRIBUTING.md</code> in the repository. In short: one change per pull request, tests for new behaviour, notes kept current, and no new runtime dependencies without a good reason. By contributing you agree that your work is released under GPL-3.0.</p>
+
+</main>
+</div>
+<footer class="docs-foot">%APP_NAME% %APP_VERSION% · GPL-3.0 · <a href="%REPO_URL%">Source code</a> · <a href="%REPO_URL%/issues">Report a problem</a></footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Getting started · %APP_NAME% guide</title>
+  <meta name="description" content="Make your first PDF with Sahifa in five steps.">
+  <meta name="theme-color" content="%THEME_COLOR%">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./docs.css">
+  <script src="../boot.js" data-lang="off"></script>
+</head>
+<body>
+<header class="docs-top">
+  <a class="brand" href="./"><img src="../icons/icon.svg" alt="" width="32" height="32"><span><strong>%APP_NAME%</strong> guide</span></a>
+  <span class="version">v%APP_VERSION%</span>
+  <a class="open-app" href="../">Open the app</a>
+</header>
+<div class="docs-shell">
+<!--#docs-nav-->
+<main class="docs-main">
+<h1>Getting started</h1>
+<p class="lead">Five steps from a pile of pictures to one PDF. Nothing to install and no account.</p>
+
+<ol class="steps">
+  <li>
+    <h2>Open %APP_NAME%</h2>
+    <p>Open <a href="../">the app</a> in Edge, Chrome, Firefox or Safari, on a computer or a phone. To keep it on your device like any other app, see <a href="./install.html">Install and offline use</a>.</p>
+  </li>
+  <li>
+    <h2>Add your images</h2>
+    <p>Use any of these:</p>
+    <ul>
+      <li><strong>Choose images</strong> opens your file picker. Pick as many as you like.</li>
+      <li><strong>Drop</strong> files anywhere on the page.</li>
+      <li><strong>Paste</strong> a screenshot or copied image with <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
+    </ul>
+    <p>Each image becomes a numbered card. The number is its place in the PDF.</p>
+  </li>
+  <li>
+    <h2>Put them in order</h2>
+    <ul>
+      <li>Drag a card to a new place, or use its <strong>‹ ›</strong> buttons (handy on a phone).</li>
+      <li>Use the <strong>Sort</strong> menu to order by name, date or size. Names sort the way people count: "scan 2" comes before "scan 10".</li>
+      <li><strong>↻</strong> turns an image a quarter turn; <strong>✕</strong> removes it.</li>
+      <li>Made a mistake? <strong>Undo</strong> (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) and <strong>Redo</strong> (<kbd>Ctrl</kbd>+<kbd>Y</kbd>) cover every change to the list.</li>
+    </ul>
+  </li>
+  <li>
+    <h2>Choose the settings</h2>
+    <p>The panel on the right (below the images on a phone) holds the page size, images per page, margin, fit and quality. The small pages under the settings show exactly how the PDF will look, and change as you pick.</p>
+    <img class="shot" src="./img/settings.png" alt="The settings panel with a live preview of four pages" width="359" height="668">
+    <p>Open <strong>Document</strong> to set the file name, a title and an author. See <a href="./features.html">Features</a> for what each setting does.</p>
+  </li>
+  <li>
+    <h2>Make the PDF</h2>
+    <p>Press <strong>Make PDF</strong> (<kbd>Ctrl</kbd>+<kbd>Enter</kbd>). When it's ready you can:</p>
+    <ul>
+      <li><strong>Download</strong> it to your device,</li>
+      <li><strong>Share</strong> it straight to email, WhatsApp or other apps (on phones and on Windows),</li>
+      <li><strong>Open</strong> it in a new tab to check it first.</li>
+    </ul>
+  </li>
+</ol>
+
+<h2>Keyboard shortcuts</h2>
+<table>
+  <thead><tr><th>Keys</th><th>What they do</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Choose images</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>Paste an image</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Undo</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Y</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Redo</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Make PDF</td></tr>
+  </tbody>
+</table>
+<p>On a Mac, use <kbd>⌘</kbd> in place of <kbd>Ctrl</kbd>.</p>
+
+</main>
+</div>
+<footer class="docs-foot">%APP_NAME% %APP_VERSION% · GPL-3.0 · <a href="%REPO_URL%">Source code</a> · <a href="%REPO_URL%/issues">Report a problem</a></footer>
+</body>
+</html>

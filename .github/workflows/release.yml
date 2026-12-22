@@ -1,0 +1,44 @@
+name: Release
+
+# Pushing a tag such as v2.0.0 builds the app, zips it, writes a SHA-256 file
+# and attaches both to a GitHub release.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Tag matches package version
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm run build
+      - name: Zip and checksum
+        run: |
+          name="sahifa-${GITHUB_REF_NAME}"
+          (cd dist && zip -qr "../${name}.zip" .)
+          sha256sum "${name}.zip" > "${name}.zip.sha256"
+          cat "${name}.zip.sha256"
+      - name: Release notes from CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '$0 ~ "^## " v { on = 1; next } /^## / && on { exit } on' CHANGELOG.md > notes.md
+          test -s notes.md
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "sahifa-${GITHUB_REF_NAME}.zip" "sahifa-${GITHUB_REF_NAME}.zip.sha256" --title "Sahifa ${GITHUB_REF_NAME}" --notes-file notes.md --repo "$GITHUB_REPOSITORY"

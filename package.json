@@ -1,43 +1,36 @@
 {
-  "name": "image-to-pdf-app",
-  "version": "1.1.0",
-  "main": "index.js",
+  "name": "sahifa",
+  "version": "2.0.0",
+  "description": "Turn images into a PDF, fully in your browser and offline. Nothing is uploaded.",
+  "private": true,
+  "type": "module",
+  "author": "Ahmed Khaled",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://ahmedelbedfy.github.io/sahifa/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AhmedElbedfy/sahifa.git"
+  },
+  "bugs": "https://github.com/AhmedElbedfy/sahifa/issues",
   "scripts": {
-    "start": "electron .",
-    "build": "electron-builder"
-  },
-  "build": {
-    "appId": "Elbedfy.images-to-pdf-app",
-    "productName": "Images to PDF Converter",
-    "directories": {
-      "output": "dist"
-    },
-    "win": {
-      "target": "nsis",
-      "icon": "images/icon.ico"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true
-    },
-    "mac": {
-      "target": "dmg",
-      "icon": "images/icon.icns"
-    },
-    "linux": {
-      "target": "AppImage",
-      "icon": "images/icon.png"
-    }
-  },
-  "keywords": [],
-  "author": "Ahmed Elbedfy",
-  "license": "MIT",
-  "type": "commonjs",
-  "description": "An app to convert images to PD",
-  "devDependencies": {
-    "electron": "^33.3.1"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check:notes": "node tools/check-notes.mjs"
   },
   "dependencies": {
-    "pdf-lib": "^1.17.1"
+    "pdf-lib": "1.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "jsdom": "27.4.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Features · %APP_NAME% guide</title>
+  <meta name="description" content="Every Sahifa setting and what it changes.">
+  <meta name="theme-color" content="%THEME_COLOR%">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./docs.css">
+  <script src="../boot.js" data-lang="off"></script>
+</head>
+<body>
+<header class="docs-top">
+  <a class="brand" href="./"><img src="../icons/icon.svg" alt="" width="32" height="32"><span><strong>%APP_NAME%</strong> guide</span></a>
+  <span class="version">v%APP_VERSION%</span>
+  <a class="open-app" href="../">Open the app</a>
+</header>
+<div class="docs-shell">
+<!--#docs-nav-->
+<main class="docs-main">
+<h1>Features</h1>
+<p class="lead">Every setting, what it changes, and the limits worth knowing.</p>
+
+<h2>Page settings</h2>
+<table>
+  <thead><tr><th>Setting</th><th>Choices</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Page size</td><td>A4, Letter, Legal, A3, A5, Same as image</td><td>"Same as image" makes each page the shape of its picture, with no white bands. With 2 or 4 images per page it uses A4.</td></tr>
+    <tr><td>Images per page</td><td>1, 2, 4</td><td>Puts several images on one page, in order, left to right and top to bottom.</td></tr>
+    <tr><td>Orientation</td><td>Automatic, Portrait, Landscape</td><td>Automatic picks the shape that fits the images best (see below).</td></tr>
+    <tr><td>Margin</td><td>None, 5, 10 or 20 mm</td><td>White space around the edge of each page. With several images per page they also get a 5 mm gap.</td></tr>
+    <tr><td>Image fit</td><td>Whole image, Fill the page</td><td>"Whole image" shows all of it. "Fill" covers the space and trims what sticks out.</td></tr>
+    <tr><td>Black and white</td><td>On or off</td><td>Turns pictures gray. Good for scanned documents and smaller files.</td></tr>
+    <tr><td>Page numbers</td><td>On or off</td><td>Adds "1 / 5" at the bottom of each page.</td></tr>
+  </tbody>
+</table>
+
+<h3>How "Automatic" orientation decides</h3>
+<figure class="diagram small">
+<svg viewBox="0 0 600 170" role="img" aria-labelledby="orient-title">
+  <title id="orient-title">One image: the page follows the image. Two wide images stack on a tall page. Two tall images sit side by side on a wide page. Four images follow the first.</title>
+  <g class="sheet"><rect x="10" y="44" width="98" height="70"/><rect x="18" y="52" width="82" height="54" class="pic"/></g>
+  <text x="59" y="152" class="cap">1 wide image</text>
+  <g class="sheet"><rect x="160" y="30" width="70" height="98"/><rect x="168" y="38" width="54" height="38" class="pic"/><rect x="168" y="82" width="54" height="38" class="pic"/></g>
+  <text x="195" y="152" class="cap">2 wide (ID card)</text>
+  <g class="sheet"><rect x="290" y="44" width="98" height="70"/><rect x="298" y="52" width="38" height="54" class="pic"/><rect x="342" y="52" width="38" height="54" class="pic"/></g>
+  <text x="339" y="152" class="cap">2 tall</text>
+  <g class="sheet"><rect x="450" y="30" width="70" height="98"/><rect x="458" y="38" width="25" height="38" class="pic"/><rect x="487" y="38" width="25" height="38" class="pic"/><rect x="458" y="82" width="25" height="38" class="pic"/><rect x="487" y="82" width="25" height="38" class="pic"/></g>
+  <text x="485" y="152" class="cap">4: follows the first</text>
+</svg>
+</figure>
+<ul>
+  <li><strong>1 per page:</strong> a wide image gets a wide (landscape) page; a tall one gets a tall page.</li>
+  <li><strong>2 per page:</strong> two wide images, like the front and back of an ID card, stack on a tall page. Two tall images sit side by side on a wide page.</li>
+  <li><strong>4 per page:</strong> the page follows the shape of the first image.</li>
+</ul>
+
+<h2>Quality and file size</h2>
+<table>
+  <thead><tr><th>Choice</th><th>Longest side</th><th>JPEG quality</th><th>Best for</th></tr></thead>
+  <tbody>
+    <tr><td>Original</td><td>Unchanged</td><td>Unchanged (92% when redrawn)</td><td>Archiving, photos you will edit later</td></tr>
+    <tr><td>Balanced</td><td>2480 px (A4 at 300 dpi)</td><td>82%</td><td>Printing, most documents</td></tr>
+    <tr><td>Small</td><td>1600 px</td><td>70%</td><td>Email, WhatsApp, upload forms with size limits</td></tr>
+  </tbody>
+</table>
+<p>A JPG or PNG that already fits goes into the PDF unchanged, so it keeps its full quality and the PDF is made quickly. %APP_NAME% only redraws an image when it has to: other formats, images larger than the chosen size, black and white, and mirrored phone photos.</p>
+
+<h2>Images</h2>
+<table>
+  <thead><tr><th>Topic</th><th>Details</th></tr></thead>
+  <tbody>
+    <tr><td>Formats</td><td>JPG, PNG, WebP, GIF (first frame), BMP and AVIF. HEIC photos from iPhones open only in Safari; elsewhere, share them as JPG first.</td></tr>
+    <tr><td>Phone photos</td><td>Turned the right way up using the orientation saved in the photo.</td></tr>
+    <tr><td>Transparency</td><td>See-through parts become white in JPEG output.</td></tr>
+    <tr><td>Limits</td><td>Up to 60 MB and 120 megapixels per image. The number of images is limited only by your device's memory.</td></tr>
+    <tr><td>Privacy</td><td>EXIF (camera, date, GPS location), XMP, IPTC and comments are removed. Colour profiles are kept.</td></tr>
+  </tbody>
+</table>
+
+<h2>The app itself</h2>
+<img class="shot" src="./img/app-arabic-dark.png" alt="Sahifa in Arabic with the dark theme" width="1280" height="860">
+<ul>
+  <li><strong>Live preview</strong> of every page, drawn with the same layout code as the PDF.</li>
+  <li><strong>English and Arabic</strong>, with a right-to-left layout in Arabic. Switch with the ع / EN button.</li>
+  <li><strong>Light, dark and automatic themes.</strong></li>
+  <li><strong>Remembers your settings</strong> (not your images) for next time.</li>
+  <li><strong>Open with:</strong> once installed on Windows or ChromeOS, you can right-click images and open them with %APP_NAME%.</li>
+</ul>
+
+</main>
+</div>
+<footer class="docs-foot">%APP_NAME% %APP_VERSION% · GPL-3.0 · <a href="%REPO_URL%">Source code</a> · <a href="%REPO_URL%/issues">Report a problem</a></footer>
+</body>
+</html>

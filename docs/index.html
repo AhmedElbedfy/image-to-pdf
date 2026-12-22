@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Overview · %APP_NAME% guide</title>
+  <meta name="description" content="Sahifa turns photos and scans into one PDF, fully in your browser and offline.">
+  <meta name="theme-color" content="%THEME_COLOR%">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./docs.css">
+  <script src="../boot.js" data-lang="off"></script>
+</head>
+<body>
+<header class="docs-top">
+  <a class="brand" href="./"><img src="../icons/icon.svg" alt="" width="32" height="32"><span><strong>%APP_NAME%</strong> guide</span></a>
+  <span class="version">v%APP_VERSION%</span>
+  <a class="open-app" href="../">Open the app</a>
+</header>
+<div class="docs-shell">
+<!--#docs-nav-->
+<main class="docs-main">
+<section class="hero">
+  <div>
+    <p class="eyebrow">Free and open source · Works offline</p>
+    <h1>%APP_NAME%: images to PDF, right on your device</h1>
+    <p class="lead">Drop in photos, scans or screenshots, put them in order, and get one tidy PDF. Everything happens in your browser, so your pictures never leave your computer or phone.</p>
+    <p class="cta"><a class="btn primary" href="../">Open %APP_NAME%</a><a class="btn" href="./getting-started.html">Getting started</a></p>
+  </div>
+  <img class="shot" src="./img/app-light.png" alt="Sahifa with six images added and the PDF settings panel on the right" width="1280" height="860">
+</section>
+
+<h2>How it works in one picture</h2>
+<figure class="diagram">
+<svg viewBox="0 0 760 210" role="img" aria-labelledby="flow-title">
+  <title id="flow-title">Images go from your device into Sahifa in your browser and come back as a PDF. Nothing goes to the internet.</title>
+  <rect x="8" y="20" width="540" height="180" rx="16" class="zone"/>
+  <text x="28" y="48" class="zone-label">Your device</text>
+  <g class="node"><rect x="30" y="80" width="130" height="80" rx="12"/><text x="95" y="115">Your images</text><text x="95" y="137" class="small">JPG, PNG, WebP…</text></g>
+  <g class="node accent"><rect x="210" y="70" width="150" height="100" rx="12"/><text x="285" y="110">%APP_NAME%</text><text x="285" y="132" class="small">in a browser tab</text><text x="285" y="150" class="small">order · rotate · layout</text></g>
+  <g class="node"><rect x="410" y="80" width="120" height="80" rx="12"/><text x="470" y="115">Your PDF</text><text x="470" y="137" class="small">saved or shared</text></g>
+  <path d="M160 120h44M360 120h44" class="arrow"/>
+  <g class="node blocked"><rect x="600" y="80" width="140" height="80" rx="12"/><text x="670" y="115">Internet</text><text x="670" y="137" class="small">nothing is sent</text></g>
+  <path d="M548 120h46" class="arrow cut"/>
+  <path d="M566 108l16 24M582 108l-16 24" class="cross"/>
+</svg>
+</figure>
+
+<h2>What you can do</h2>
+<div class="cards">
+  <div class="card"><h3>Add images any way</h3><p>Choose files, drop them anywhere on the page, or paste a screenshot with Ctrl+V. JPG, PNG, WebP, GIF, BMP and AVIF are supported.</p></div>
+  <div class="card"><h3>Put them in order</h3><p>Drag cards, use the arrow buttons, or sort by name, date or size. Undo and redo cover every change.</p></div>
+  <div class="card"><h3>Lay out the pages</h3><p>A4, Letter, Legal, A3, A5 or the image's own size. One, two or four images per page, with margins and fit or fill.</p></div>
+  <div class="card"><h3>Control the file size</h3><p>Original, balanced or small quality. Black and white for scans. A live preview shows every page before you make it.</p></div>
+  <div class="card"><h3>Keep your privacy</h3><p>No uploads, no accounts, no tracking. GPS location and camera details are removed from photos before they go into the PDF.</p></div>
+  <div class="card"><h3>Use it anywhere</h3><p>Install it like an app on Windows, Android or iPhone. After the first visit it works without internet.</p></div>
+</div>
+
+<h2>Next steps</h2>
+<ul>
+  <li><a href="./getting-started.html">Make your first PDF</a> in five steps.</li>
+  <li><a href="./features.html">See every setting</a> and what it changes.</li>
+  <li><a href="./privacy.html">Read how your data is handled</a>, in plain words.</li>
+</ul>
+
+</main>
+</div>
+<footer class="docs-foot">%APP_NAME% %APP_VERSION% · GPL-3.0 · <a href="%REPO_URL%">Source code</a> · <a href="%REPO_URL%/issues">Report a problem</a></footer>
+</body>
+</html>

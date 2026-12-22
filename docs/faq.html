@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Questions · %APP_NAME% guide</title>
+  <meta name="description" content="Answers to common questions about Sahifa.">
+  <meta name="theme-color" content="%THEME_COLOR%">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./docs.css">
+  <script src="../boot.js" data-lang="off"></script>
+</head>
+<body>
+<header class="docs-top">
+  <a class="brand" href="./"><img src="../icons/icon.svg" alt="" width="32" height="32"><span><strong>%APP_NAME%</strong> guide</span></a>
+  <span class="version">v%APP_VERSION%</span>
+  <a class="open-app" href="../">Open the app</a>
+</header>
+<div class="docs-shell">
+<!--#docs-nav-->
+<main class="docs-main">
+<h1>Questions</h1>
+
+<details open><summary>Are my images uploaded anywhere?</summary><p>No. Everything happens in your browser tab. See <a href="./privacy.html">Privacy and security</a> for how to check it yourself.</p></details>
+<details><summary>My phone photos used to come out sideways. Is that fixed?</summary><p>Yes. Phones save photos one way and note how to turn them. %APP_NAME% reads that note and turns each photo the right way up. If one still looks wrong, use the ↻ button on its card.</p></details>
+<details><summary>How do I put both sides of an ID card on one page?</summary><p>Add the front and back, set <strong>Images per page</strong> to 2, and leave orientation on Automatic. The two sides stack on one A4 page.</p></details>
+<details><summary>The PDF is too big to email. What can I do?</summary><p>Choose <strong>Small</strong> quality, and for documents turn on <strong>Black and white</strong>. Putting 2 or 4 images on a page also helps.</p></details>
+<details><summary>Can I use it without internet?</summary><p>Yes, after the first visit. Installing it makes that easier: see <a href="./install.html">Install and offline use</a>.</p></details>
+<details><summary>Why won't my iPhone HEIC photo open?</summary><p>Only Safari can read HEIC. On other browsers, share or export the photo as JPG first. On iPhone, picking photos from the Photos app usually converts them to JPG for you.</p></details>
+<details><summary>Can it read the text in my scans (OCR) or merge existing PDFs?</summary><p>Not yet. Both are ideas for later versions. You can suggest features in the repository's <a href="%REPO_URL%/issues">issues</a>.</p></details>
+<details><summary>What happened to the old Windows desktop app?</summary><p>Version 2 replaces it. The new app installs from the browser on Windows, Android and iPhone, starts faster, gets updates by itself, and is much smaller. See the <a href="./changelog.html">changelog</a>.</p></details>
+<details><summary>Can I use it at work?</summary><p>Yes. It's licensed under GPL-3.0, which allows any use. Your organisation can also <a href="./install.html#run-your-own-copy">host its own copy</a> on an internal server.</p></details>
+
+</main>
+</div>
+<footer class="docs-foot">%APP_NAME% %APP_VERSION% · GPL-3.0 · <a href="%REPO_URL%">Source code</a> · <a href="%REPO_URL%/issues">Report a problem</a></footer>
+</body>
+</html>
