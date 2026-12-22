@@ -6,7 +6,7 @@ Only the latest release gets security fixes.
 
 ## Reporting a vulnerability
 
-Please report it privately through GitHub: **Security → Report a vulnerability** on this repository ([direct link](https://github.com/AhmedElbedfy/image-to-pdf/security/advisories/new)). Don't open a public issue for it.
+Please report it privately through GitHub: **Security → Report a vulnerability** on this repository ([direct link](https://github.com/AhmedElbedfy/sahifa/security/advisories/new)). Don't open a public issue for it.
 
 Include what you found, how to reproduce it, and what an attacker could do with it. You'll get a reply within 7 days. Once a fix is out, the advisory is published with credit to you, unless you'd rather stay anonymous.
 

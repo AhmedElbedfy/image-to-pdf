@@ -6,9 +6,9 @@
 Turn photos, scans and screenshots into one tidy PDF. Works offline, and your images never leave your computer or phone.</p>
 
 <p align="center">
-  <a href="https://ahmedelbedfy.github.io/image-to-pdf/">Open the app</a> ·
-  <a href="https://ahmedelbedfy.github.io/image-to-pdf/docs/">Guide</a> ·
-  <a href="https://github.com/AhmedElbedfy/image-to-pdf/releases">Download</a> ·
+  <a href="https://ahmedelbedfy.github.io/sahifa/">Open the app</a> ·
+  <a href="https://ahmedelbedfy.github.io/sahifa/docs/">Guide</a> ·
+  <a href="https://github.com/AhmedElbedfy/sahifa/releases">Download</a> ·
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
@@ -30,8 +30,8 @@ Turn photos, scans and screenshots into one tidy PDF. Works offline, and your im
 
 ## Use it
 
-- **Online:** open the [app](https://ahmedelbedfy.github.io/image-to-pdf/). To install it, use the install button in Edge or Chrome, or **Add to Home Screen** on a phone.
-- **Your own copy:** download `sahifa-vX.Y.Z.zip` and its `.sha256` file from [Releases](https://github.com/AhmedElbedfy/image-to-pdf/releases), check the checksum, unzip, and serve the folder with any web server. See [Install and offline use](https://ahmedelbedfy.github.io/image-to-pdf/docs/install.html).
+- **Online:** open the [app](https://ahmedelbedfy.github.io/sahifa/). To install it, use the install button in Edge or Chrome, or **Add to Home Screen** on a phone.
+- **Your own copy:** download `sahifa-vX.Y.Z.zip` and its `.sha256` file from [Releases](https://github.com/AhmedElbedfy/sahifa/releases), check the checksum, unzip, and serve the folder with any web server. See [Install and offline use](https://ahmedelbedfy.github.io/sahifa/docs/install.html).
 
 ## Develop
 
@@ -46,7 +46,7 @@ Node 22 or newer. Start with [AGENTS.md](AGENTS.md) for the folder map, conventi
 
 ## Privacy and security
 
-Sahifa makes no network calls once loaded and keeps nothing but your settings. Read [how your data is handled](https://ahmedelbedfy.github.io/image-to-pdf/docs/privacy.html), and report security problems privately as described in [SECURITY.md](SECURITY.md).
+Sahifa makes no network calls once loaded and keeps nothing but your settings. Read [how your data is handled](https://ahmedelbedfy.github.io/sahifa/docs/privacy.html), and report security problems privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

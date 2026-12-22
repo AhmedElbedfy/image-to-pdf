@@ -4,13 +4,13 @@ Thanks for helping. Bug reports, ideas, translations and code are all welcome.
 
 ## Reporting a bug or asking for a feature
 
-Open an [issue](https://github.com/AhmedElbedfy/image-to-pdf/issues/new/choose) and pick the matching form. For a bug, say which browser and device you used and attach a sample image if you can share one. **Security problems go through private reporting instead**: see [SECURITY.md](SECURITY.md).
+Open an [issue](https://github.com/AhmedElbedfy/sahifa/issues/new/choose) and pick the matching form. For a bug, say which browser and device you used and attach a sample image if you can share one. **Security problems go through private reporting instead**: see [SECURITY.md](SECURITY.md).
 
 ## Working on the code
 
 ```bash
-git clone https://github.com/AhmedElbedfy/image-to-pdf.git
-cd image-to-pdf
+git clone https://github.com/AhmedElbedfy/sahifa.git
+cd sahifa
 npm ci
 npm run dev          # http://localhost:5173
 npm test             # unit tests (Vitest)

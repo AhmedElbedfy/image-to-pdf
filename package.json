@@ -1,17 +1,17 @@
 {
-  "name": "image-to-pdf",
+  "name": "sahifa",
   "version": "2.0.0",
   "description": "Turn images into a PDF, fully in your browser and offline. Nothing is uploaded.",
   "private": true,
   "type": "module",
   "author": "Ahmed Khaled",
   "license": "GPL-3.0-or-later",
-  "homepage": "https://ahmedelbedfy.github.io/image-to-pdf/",
+  "homepage": "https://ahmedelbedfy.github.io/sahifa/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AhmedElbedfy/image-to-pdf.git"
+    "url": "git+https://github.com/AhmedElbedfy/sahifa.git"
   },
-  "bugs": "https://github.com/AhmedElbedfy/image-to-pdf/issues",
+  "bugs": "https://github.com/AhmedElbedfy/sahifa/issues",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
