@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Install and offline use · %APP_NAME% guide</title>
+  <meta name="description" content="Install Sahifa as an app and use it without internet.">
+  <meta name="theme-color" content="%THEME_COLOR%">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./docs.css">
+  <script src="../boot.js" data-lang="off"></script>
+</head>
+<body>
+<header class="docs-top">
+  <a class="brand" href="./"><img src="../icons/icon.svg" alt="" width="32" height="32"><span><strong>%APP_NAME%</strong> guide</span></a>
+  <span class="version">v%APP_VERSION%</span>
+  <a class="open-app" href="../">Open the app</a>
+</header>
+<div class="docs-shell">
+<!--#docs-nav-->
+<main class="docs-main">
+<h1>Install and offline use</h1>
+<p class="lead">%APP_NAME% is a web app that you can install. Installed, it gets its own icon and window, and it works without internet.</p>
+
+<div class="cards three">
+  <div class="card"><h3>Windows, Mac, Linux</h3><ol><li>Open %APP_NAME% in Edge or Chrome.</li><li>Click the install icon at the end of the address bar, or open the menu and pick <strong>Apps → Install %APP_NAME%</strong>.</li><li>It appears in the Start menu, and you can pin it to the taskbar.</li></ol></div>
+  <div class="card"><h3>Android</h3><ol><li>Open %APP_NAME% in Chrome.</li><li>Tap the menu <strong>⋮</strong>, then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li></ol></div>
+  <div class="card"><h3>iPhone and iPad</h3><ol><li>Open %APP_NAME% in Safari.</li><li>Tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li></ol></div>
+</div>
+
+<h2>Working offline</h2>
+<p>The first time you open %APP_NAME%, your browser saves a copy of the app. After that it opens and works with no connection. When a new version comes out, the app tells you and asks you to reload.</p>
+<p>To remove the saved copy, uninstall the app, or clear site data for this address in your browser's settings.</p>
+
+<h2 id="run-your-own-copy">Run your own copy</h2>
+<p>Each <a href="%REPO_URL%/releases">release</a> has a zip of the ready-built app and its SHA-256 checksum. You can host it on any web server, including one inside an office network.</p>
+<ol>
+  <li>Download <code>sahifa-vX.Y.Z.zip</code> and <code>sahifa-vX.Y.Z.zip.sha256</code> from the release.</li>
+  <li>Check the download. In PowerShell:
+<pre><code>(Get-FileHash .\sahifa-vX.Y.Z.zip -Algorithm SHA256).Hash.ToLower()
+Get-Content .\sahifa-vX.Y.Z.zip.sha256</code></pre>
+  On Linux or macOS:
+<pre><code>sha256sum -c sahifa-vX.Y.Z.zip.sha256</code></pre>
+  The two values must match. If they don't, don't use the file.</li>
+  <li>Unzip it into a folder and serve that folder. For a quick test on your own PC:
+<pre><code>python -m http.server 8080 --bind 127.0.0.1</code></pre>
+  Then open <code>http://localhost:8080</code>.</li>
+</ol>
+<p class="note">Opening <code>index.html</code> straight from disk doesn't work, because browsers block app code loaded from <code>file://</code>. Offline use and installing need HTTPS, or <code>localhost</code>.</p>
+
+</main>
+</div>
+<footer class="docs-foot">%APP_NAME% %APP_VERSION% · GPL-3.0 · <a href="%REPO_URL%">Source code</a> · <a href="%REPO_URL%/issues">Report a problem</a></footer>
+</body>
+</html>

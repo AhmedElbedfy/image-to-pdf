@@ -1,0 +1,10 @@
+[
+  { "file": "index.html", "title": "Overview" },
+  { "file": "getting-started.html", "title": "Getting started" },
+  { "file": "features.html", "title": "Features" },
+  { "file": "install.html", "title": "Install and offline use" },
+  { "file": "privacy.html", "title": "Privacy and security" },
+  { "file": "faq.html", "title": "Questions" },
+  { "file": "develop.html", "title": "For developers" },
+  { "file": "changelog.html", "title": "Changelog" }
+]

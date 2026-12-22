@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Privacy and security · %APP_NAME% guide</title>
+  <meta name="description" content="How Sahifa handles your images, what it stores, and how it is protected.">
+  <meta name="theme-color" content="%THEME_COLOR%">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./docs.css">
+  <script src="../boot.js" data-lang="off"></script>
+</head>
+<body>
+<header class="docs-top">
+  <a class="brand" href="./"><img src="../icons/icon.svg" alt="" width="32" height="32"><span><strong>%APP_NAME%</strong> guide</span></a>
+  <span class="version">v%APP_VERSION%</span>
+  <a class="open-app" href="../">Open the app</a>
+</header>
+<div class="docs-shell">
+<!--#docs-nav-->
+<main class="docs-main">
+<h1>Privacy and security</h1>
+<p class="lead">Short version: your images stay on your device. %APP_NAME% has no server, no account and no tracking.</p>
+
+<h2>What happens to your images</h2>
+<table>
+  <thead><tr><th>Step</th><th>Where it happens</th><th>What is kept</th></tr></thead>
+  <tbody>
+    <tr><td>Adding images</td><td>Read from your device into the browser tab's memory</td><td>Nothing on disk</td></tr>
+    <tr><td>Previews</td><td>Small copies drawn in the tab</td><td>Nothing on disk</td></tr>
+    <tr><td>Making the PDF</td><td>Built in the tab</td><td>Nothing until you download or share it</td></tr>
+    <tr><td>Closing the tab</td><td></td><td>Images, previews and PDFs are gone</td></tr>
+  </tbody>
+</table>
+
+<h2>What is stored</h2>
+<ul>
+  <li><strong>Your settings</strong>: page size, images per page, orientation, margin, fit, quality, black and white, page numbers, author, theme and language. They sit in this browser's local storage under the key <code>settings.v1</code>. The file name and title are not kept.</li>
+  <li><strong>The app's own files</strong>, saved by the browser so it works offline.</li>
+</ul>
+
+<h2>Network calls</h2>
+<p>None, apart from loading the app's own files from the address you opened. The app uses no fonts, scripts or images from other sites, no analytics and no error reporting. You can check this yourself: open the browser's developer tools (<kbd>F12</kbd>), go to <strong>Network</strong>, and make a PDF. No request appears.</p>
+<p>Like any website, the host that serves the app's files (GitHub Pages for the public copy) can see that your browser asked for them. It never sees your images. To avoid even that, <a href="./install.html#run-your-own-copy">run your own copy</a>.</p>
+
+<h2>Metadata in your photos</h2>
+<p>Photos often carry hidden details: the camera or phone model, the date and time, and the GPS location where they were taken. %APP_NAME% removes EXIF, XMP, IPTC and comment blocks before an image goes into the PDF. Pictures that are redrawn (other formats, resized, black and white) carry no metadata at all. Colour profiles are kept so colours stay right.</p>
+<p>The PDF itself records the title and author you typed (if any), the date it was made, and "%APP_NAME%" as the program that made it.</p>
+
+<h2>How the app is protected</h2>
+<table>
+  <thead><tr><th>Risk</th><th>How it is handled</th></tr></thead>
+  <tbody>
+    <tr><td>Malicious code injected into the page</td><td>A strict Content Security Policy allows only the app's own scripts and styles, with no inline code. File names are always shown as plain text, never as HTML.</td></tr>
+    <tr><td>A harmful image file</td><td>Images are decoded by the browser's own image decoders, inside the browser sandbox. Only listed image types are accepted, with size and pixel limits.</td></tr>
+    <tr><td>Tampered settings</td><td>Saved settings are checked field by field when loaded. Anything unexpected falls back to the default.</td></tr>
+    <tr><td>A tampered download</td><td>Each release publishes SHA-256 checksums. The release is built by GitHub Actions from the tagged source.</td></tr>
+    <tr><td>Vulnerable dependencies</td><td>One runtime library (<code>pdf-lib</code>), pinned to an exact version with a lock file. CI runs <code>npm audit</code> and secret scanning, and Dependabot proposes updates.</td></tr>
+  </tbody>
+</table>
+<p>GitHub Pages can't send security headers such as <code>frame-ancestors</code>, so the policy is set in the page itself. If you host your own copy, add the headers listed in the repository's <code>SECURITY.md</code>.</p>
+
+<h2>Reporting a security problem</h2>
+<p>Please report it privately through the repository's <a href="%REPO_URL%/security/advisories/new">security advisories</a>, not in a public issue. See <code>SECURITY.md</code> in the repository for details.</p>
+
+</main>
+</div>
+<footer class="docs-foot">%APP_NAME% %APP_VERSION% · GPL-3.0 · <a href="%REPO_URL%">Source code</a> · <a href="%REPO_URL%/issues">Report a problem</a></footer>
+</body>
+</html>
