@@ -1,6 +1,6 @@
 # pwa
 
-Version stamp: 2.0.0 (2026-12-22)
+Version stamp: 2.0.1 (2026-12-22)
 
 Offline use and install.
 
@@ -15,4 +15,7 @@ The web app manifest is also written by `vite.config.ts` from `brand.json` (name
 - The worker answers only same-origin GET requests and never calls out.
 - The cache name includes the version and a hash of the file list, so any change to the build gives a new cache and old ones are deleted on activate.
 - Paths are relative (`./`), so the app works under any folder, such as a renamed GitHub Pages repo.
-- Not registered in `npm run dev`.
+- Not registered in `npm run dev`, in the one-file portable build (`__PORTABLE__`), or on `file://`.
+
+## The portable build
+`vite build --mode portable` (plugin `portable-single-file` in `vite.config.ts`) puts the script, styles and icon inline in one HTML file, allowed by SHA-256 hashes in its CSP, because browsers refuse module scripts from `file://`. It has no service worker or manifest (it is already a local file), and its guide links point to the published site. `tools/check-portable.mjs` checks it in CI.

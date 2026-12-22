@@ -40,21 +40,30 @@
 <p>The first time you open %APP_NAME%, your browser saves a copy of the app. After that it opens and works with no connection. When a new version comes out, the app tells you and asks you to reload.</p>
 <p>To remove the saved copy, uninstall the app, or clear site data for this address in your browser's settings.</p>
 
-<h2 id="run-your-own-copy">Run your own copy</h2>
-<p>Each <a href="%REPO_URL%/releases">release</a> has a zip of the ready-built app and its SHA-256 checksum. You can host it on any web server, including one inside an office network.</p>
+<h2 id="download">Download and open from your PC</h2>
+<p>No install and no internet needed:</p>
 <ol>
-  <li>Download <code>sahifa-vX.Y.Z.zip</code> and <code>sahifa-vX.Y.Z.zip.sha256</code> from the release.</li>
-  <li>Check the download. In PowerShell:
+  <li>Download <code>sahifa-vX.Y.Z.zip</code> from the <a href="%REPO_URL%/releases">latest release</a>.</li>
+  <li>Right-click it and choose <strong>Extract All</strong>.</li>
+  <li>Double-click <strong>Sahifa.html</strong>. It opens in your browser and works offline. Your images stay on your PC.</li>
+</ol>
+<p><code>Sahifa.html</code> is the whole app in one file, so you can copy it to a USB stick or another PC. Your settings are kept by the browser you open it in.</p>
+
+<h2 id="run-your-own-copy">Run your own copy on a web server</h2>
+<p>The <code>for-web-servers</code> folder in the same zip is the full app for hosting, for example inside an office network. Hosted over HTTPS, people can install it as an app and it keeps working offline.</p>
+<ol>
+  <li>Check the download against <code>sahifa-vX.Y.Z.zip.sha256</code> from the release. In PowerShell:
 <pre><code>(Get-FileHash .\sahifa-vX.Y.Z.zip -Algorithm SHA256).Hash.ToLower()
 Get-Content .\sahifa-vX.Y.Z.zip.sha256</code></pre>
   On Linux or macOS:
 <pre><code>sha256sum -c sahifa-vX.Y.Z.zip.sha256</code></pre>
   The two values must match. If they don't, don't use the file.</li>
-  <li>Unzip it into a folder and serve that folder. For a quick test on your own PC:
-<pre><code>python -m http.server 8080 --bind 127.0.0.1</code></pre>
+  <li>Serve the <code>for-web-servers</code> folder. For a quick test on your own PC:
+<pre><code>cd for-web-servers
+python -m http.server 8080 --bind 127.0.0.1</code></pre>
   Then open <code>http://localhost:8080</code>.</li>
 </ol>
-<p class="note">Opening <code>index.html</code> straight from disk doesn't work, because browsers block app code loaded from <code>file://</code>. Offline use and installing need HTTPS, or <code>localhost</code>.</p>
+<p class="note">The <code>index.html</code> inside <code>for-web-servers</code> doesn't open from disk, because browsers block that kind of app code from local files. To use the app straight from a folder, open <code>Sahifa.html</code> instead.</p>
 
 </main>
 </div>

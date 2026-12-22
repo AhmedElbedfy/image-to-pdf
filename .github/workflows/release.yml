@@ -35,12 +35,20 @@ jobs:
       - name: Tag matches package version
         run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
       - run: npm run build
+      - run: npm run build:portable
+      - run: node tools/check-portable.mjs
       - name: Zip and checksum
         run: |
           name="sahifa-${GITHUB_REF_NAME}"
-          (cd dist && zip -qr "../${name}.zip" .)
+          mkdir -p "pkg/Sahifa"
+          cp dist-portable/index.html "pkg/Sahifa/Sahifa.html"
+          cp -r dist "pkg/Sahifa/for-web-servers"
+          sed "s/{{VERSION}}/${GITHUB_REF_NAME#v}/" tools/release-readme.txt > "pkg/Sahifa/README.txt"
+          cp LICENSE "pkg/Sahifa/LICENSE.txt"
+          (cd pkg && zip -qr "../${name}.zip" Sahifa)
           sha256sum "${name}.zip" > "${name}.zip.sha256"
           cat "${name}.zip.sha256"
+          unzip -l "${name}.zip" | head -20
       - name: Release notes from CHANGELOG.md
         run: |
           version="${GITHUB_REF_NAME#v}"

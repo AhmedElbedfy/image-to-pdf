@@ -2,6 +2,15 @@
 
 All notable changes are listed here, newest first. Versions follow [semantic versioning](https://semver.org/).
 
+## 2.0.1 (2026-12-22)
+
+### Fixed
+- The download now works on a PC: unzip it and double-click **Sahifa.html**. It is the whole app in one file and runs from disk, offline, in any modern browser. Before, the zip held only web-server files, and opening its `index.html` from disk showed a page that did nothing, because browsers block that kind of app code from local files.
+
+### Changed
+- The release zip holds `Sahifa.html`, a `README.txt` on how to open it, the license, and a `for-web-servers` folder with the full app for hosting.
+- New build: `npm run build:portable`, checked in CI by `tools/check-portable.mjs`.
+
 ## 2.0.0 (2026-12-22)
 
 A full rebuild under a new name, **Sahifa** (صحيفة, "page").

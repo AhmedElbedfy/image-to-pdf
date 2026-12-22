@@ -1,6 +1,6 @@
 {
   "name": "sahifa",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Turn images into a PDF, fully in your browser and offline. Nothing is uploaded.",
   "private": true,
   "type": "module",
@@ -18,7 +18,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "check:notes": "node tools/check-notes.mjs"
+    "check:notes": "node tools/check-notes.mjs",
+    "build:portable": "tsc --noEmit && vite build --mode portable"
   },
   "dependencies": {
     "pdf-lib": "1.17.1"

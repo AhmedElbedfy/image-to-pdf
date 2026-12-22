@@ -3,7 +3,8 @@
  * has been downloaded, so the page can offer a reload, and onReady the first time the app is cached.
  */
 export function registerServiceWorker(onUpdate: (apply: () => void) => void, onReady: () => void): void {
-  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+  // The one-file portable build runs from file://, where service workers don't exist.
+  if (!import.meta.env.PROD || __PORTABLE__ || location.protocol === 'file:' || !('serviceWorker' in navigator)) return;
   window.addEventListener('load', async () => {
     try {
       const firstInstall = !navigator.serviceWorker.controller;
