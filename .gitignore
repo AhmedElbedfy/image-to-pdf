@@ -10,3 +10,4 @@ Thumbs.db
 npm-debug.log*
 *.pdf
 !tests/fixtures/*.pdf
+dist-portable/

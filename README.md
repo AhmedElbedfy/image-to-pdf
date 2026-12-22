@@ -14,7 +14,7 @@ Turn photos, scans and screenshots into one tidy PDF. Works offline, and your im
 
 ![Sahifa with six images added, two per page, and a live preview of the pages](docs/img/app-light.png)
 
-**Version 2.0.0** · GPL-3.0 · No uploads, no account, no tracking
+**Version 2.0.1** · GPL-3.0 · No uploads, no account, no tracking
 
 ## Features
 
@@ -31,7 +31,8 @@ Turn photos, scans and screenshots into one tidy PDF. Works offline, and your im
 ## Use it
 
 - **Online:** open the [app](https://ahmedelbedfy.github.io/sahifa/). To install it, use the install button in Edge or Chrome, or **Add to Home Screen** on a phone.
-- **Your own copy:** download `sahifa-vX.Y.Z.zip` and its `.sha256` file from [Releases](https://github.com/AhmedElbedfy/sahifa/releases), check the checksum, unzip, and serve the folder with any web server. See [Install and offline use](https://ahmedelbedfy.github.io/sahifa/docs/install.html).
+- **On your PC, no install:** download `sahifa-vX.Y.Z.zip` from [Releases](https://github.com/AhmedElbedfy/sahifa/releases), unzip it, and double-click **Sahifa.html**. It works offline in any modern browser.
+- **On a web server:** host the `for-web-servers` folder from the same zip. See [Install and offline use](https://ahmedelbedfy.github.io/sahifa/docs/install.html).
 
 ## Develop
 

@@ -131,14 +131,76 @@ function offlineApp(): Plugin {
   };
 }
 
+
+/**
+ * "Portable" build: the whole app in one HTML file that opens by double-click (file://).
+ * Browsers refuse to load module scripts from file://, so the script and styles are put
+ * inline, and the CSP allows exactly those blocks by their SHA-256 hashes (no 'unsafe-inline').
+ */
+function portableSingleFile(): Plugin {
+  const sha = (text: string) => `'sha256-${createHash('sha256').update(text).digest('base64')}'`;
+  return {
+    name: 'portable-single-file',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle: {
+      // Run after Vite has filled in its own placeholders in the code.
+      order: 'post',
+      handler(_options, bundle) {
+      const html = bundle['index.html'];
+      if (!html || html.type !== 'asset') return;
+      let page = String(html.source);
+      const scripts: string[] = [];
+      const styles: string[] = [];
+      for (const [name, chunk] of Object.entries(bundle)) {
+        if (chunk.type === 'chunk' && chunk.isEntry) {
+          scripts.push(chunk.code.replace(/<\/script/gi, '<\\/script'));
+          delete bundle[name];
+        } else if (chunk.type === 'asset' && name.endsWith('.css')) {
+          styles.push(String(chunk.source));
+          delete bundle[name];
+        }
+      }
+      const boot = readFileSync(join(root, 'public/boot.js'), 'utf8');
+      const icon = `data:image/svg+xml;base64,${readFileSync(join(root, 'public/icons/icon.svg')).toString('base64')}`;
+      const css = styles.join('\n');
+      const js = scripts.join('\n');
+      const csp = [
+        "default-src 'none'",
+        `script-src ${sha(boot)} ${sha(js)}`,
+        `style-src ${sha(css)}`,
+        "img-src blob: data:",
+        "object-src 'none'",
+        "base-uri 'none'",
+        "form-action 'none'",
+      ].join('; ');
+      page = page
+        .replace(/<meta http-equiv="Content-Security-Policy" content="[^"]*">/, () => `<meta http-equiv="Content-Security-Policy" content="${csp}">`)
+        .replace(/\s*<link rel="manifest"[^>]*>/, '')
+        .replace(/\s*<link rel="(icon|apple-touch-icon)"[^>]*>/g, '')
+        .replace(/\s*<link rel="stylesheet"[^>]*>/g, '')
+        .replace(/\s*<script type="module"[^>]*><\/script>/g, '')
+        .replace(/<script src="\.\/boot\.js"><\/script>/, () => `<link rel="icon" href="${icon}" type="image/svg+xml">\n  <script>${boot}</script>\n  <style>${css}</style>`)
+        .replace(/(["'])\.\/icons\/icon\.svg\1/g, () => `"${icon}"`)
+        // The guide is not in the file: link to the published copy.
+        .replace(/href="\.\/docs\//g, () => `href="${brand.siteUrl}docs/`)
+        .replace('</body>', () => `<script type="module">${js}</script>\n</body>`);
+      html.source = page;
+      for (const name of Object.keys(bundle)) if (name !== 'index.html') delete bundle[name];
+      },
+    },
+  };
+}
+
 const docsInputs = Object.fromEntries(docsNav.map(({ file }) => [`docs/${file}`, resolve(root, 'docs', file)]));
 
-export default defineConfig({
+export default defineConfig(({ mode }) => mode === 'portable' ? portableConfig() : {
   base: './',
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __APP_NAME__: JSON.stringify(brand.name),
     __REPO_URL__: JSON.stringify(brand.repo),
+    __PORTABLE__: 'false',
   },
   plugins: [brandPages(), offlineApp()],
   build: {
@@ -154,3 +216,30 @@ export default defineConfig({
     include: ['src/**/*.test.ts', 'tests/**/*.test.ts'],
   },
 });
+
+function portableConfig() {
+  return {
+    base: './',
+    publicDir: false as const,
+    define: {
+      __APP_VERSION__: JSON.stringify(pkg.version),
+      __APP_NAME__: JSON.stringify(brand.name),
+      __REPO_URL__: JSON.stringify(brand.repo),
+      __PORTABLE__: 'true',
+    },
+    plugins: [brandPages(), portableSingleFile()],
+    build: {
+      target: 'es2022',
+      outDir: 'dist-portable',
+      emptyOutDir: true,
+      sourcemap: false,
+      modulePreload: { polyfill: false },
+      assetsInlineLimit: Number.MAX_SAFE_INTEGER,
+      cssCodeSplit: false,
+      rollupOptions: {
+        input: resolve(root, 'index.html'),
+        output: { inlineDynamicImports: true },
+      },
+    },
+  };
+}

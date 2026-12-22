@@ -7,7 +7,7 @@ Sahifa turns images into a PDF entirely in the browser. It is a static web app: 
 ```
 index.html              App shell. %PLACEHOLDERS% are filled from brand.json at build time.
 brand.json              Name, tagline, colours, links. Renaming the app starts here.
-vite.config.ts          Build: brand placeholders, docs nav, web manifest, service worker.
+vite.config.ts          Build: brand placeholders, docs nav, web manifest, service worker; --mode portable makes the one-file build.
 public/                 Copied as is: icons, boot.js (theme/language before first paint), favicon.
 src/main.ts             Controller: state, undo/redo, events, wiring the features together.
 src/styles.css          App styles. Theme colours are CSS custom properties.
@@ -36,6 +36,7 @@ Each folder under `src/features/` and `src/core` has a `NOTES.md`: read it befor
 | `npm test` | Vitest unit tests |
 | `npm run typecheck` | TypeScript, strict |
 | `npm run build` | Typecheck and build to `dist/` |
+| `npm run build:portable` | One-file build to `dist-portable/index.html` (released as `Sahifa.html`, opens from disk); check it with `node tools/check-portable.mjs` |
 | `node tools/check-notes.mjs origin/main` | The notes check CI runs on pull requests |
 
 ## Conventions

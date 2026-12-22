@@ -24,6 +24,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - run: npm run build:portable
+      - run: node tools/check-portable.mjs
       - name: Notes and changelog are up to date
         run: node tools/check-notes.mjs ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
 
