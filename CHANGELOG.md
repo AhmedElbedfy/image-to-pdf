@@ -17,7 +17,7 @@ A full rebuild under a new name, **Sahifa** (صحيفة, "page").
 - EXIF orientation applied; EXIF, XMP, IPTC and comments removed from photos.
 - Share the PDF to other apps where the browser supports it.
 - English and Arabic (right to left); light, dark and automatic themes.
-- Documentation site, tests, CI, release workflow with SHA-256 checksums.
+- Documentation site with its own light, dark and automatic theme switch, tests, CI, release workflow with SHA-256 checksums.
 - GPL-3.0 license, contributing guide, code of conduct, security policy.
 
 ### Changed

@@ -1,13 +1,21 @@
 name: Release
 
-# Pushing a tag such as v2.0.0 builds the app, zips it, writes a SHA-256 file
-# and attaches both to a GitHub release.
+# Pushing a tag such as v2.0.0, or publishing a release with a new tag on
+# GitHub, builds the app, zips it, writes a SHA-256 file and attaches both to
+# the release, with notes from CHANGELOG.md.
 on:
   push:
     tags: ['v*.*.*']
+  release:
+    types: [published]
 
 permissions:
   contents: read
+
+# A tag push and the release it belongs to fire together: run once per tag.
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -41,4 +49,12 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "sahifa-${GITHUB_REF_NAME}.zip" "sahifa-${GITHUB_REF_NAME}.zip.sha256" --title "Sahifa ${GITHUB_REF_NAME}" --notes-file notes.md --repo "$GITHUB_REPOSITORY"
+        run: |
+          files=("sahifa-${GITHUB_REF_NAME}.zip" "sahifa-${GITHUB_REF_NAME}.zip.sha256")
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # Made on GitHub's Releases page: add the files and notes to it.
+            gh release upload "$GITHUB_REF_NAME" "${files[@]}" --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "$GITHUB_REF_NAME" --title "Sahifa ${GITHUB_REF_NAME}" --notes-file notes.md --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$GITHUB_REF_NAME" "${files[@]}" --title "Sahifa ${GITHUB_REF_NAME}" --notes-file notes.md --repo "$GITHUB_REPOSITORY"
+          fi
